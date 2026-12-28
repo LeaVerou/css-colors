@@ -76,7 +76,7 @@ Color.prototype = {
 			max = Math.max.apply(Math, rgb),
 			min = Math.min.apply(Math, rgb);
 			
-		hsl[2] = Math.round((min + max)/2);
+		hsl[2] = (min + max)/2;
 		
 		var d = max - min;
 		
@@ -96,7 +96,7 @@ Color.prototype = {
 			hsl[1] = '0%';
 		}
 		
-		hsl[2] += '%';
+		hsl[2] = Math.round(hsl[2]) + '%';
 		
 		return hsl;
 	},
